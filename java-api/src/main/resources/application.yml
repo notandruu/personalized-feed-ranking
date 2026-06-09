@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/feedranker}
+    username: ${SPRING_DATASOURCE_USERNAME:feedranker}
+    password: ${SPRING_DATASOURCE_PASSWORD:feedranker}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2000ms
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      group-id: feed-ranker-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.feedranker.*"
+
+app:
+  python-scorer-url: ${PYTHON_SCORER_URL:http://localhost:8000}
+  feed-cache-ttl-seconds: ${FEED_CACHE_TTL_SECONDS:300}
+  max-candidates: ${MAX_CANDIDATES:200}
+  scorer-timeout-ms: ${SCORER_TIMEOUT_MS:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.feedranker: INFO
+    org.springframework.kafka: WARN
