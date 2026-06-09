@@ -44,3 +44,7 @@ benchmarks/results/*.csv
 
 # Docker
 .dockerignore
+
+# uv virtual env and lock
+.venv/
+uv.lock
