@@ -1,6 +1,7 @@
 package com.feedranker;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.feedranker.api.AdminService;
 import com.feedranker.api.FeedController;
 import com.feedranker.api.FeedItem;
 import com.feedranker.api.FeedResponse;
@@ -39,6 +40,9 @@ class FeedControllerTest {
 
     @MockBean
     HealthChecker healthChecker;
+
+    @MockBean
+    AdminService adminService;
 
     @Test
     void healthEndpointReturnsOk() throws Exception {

@@ -8,7 +8,6 @@ import com.feedranker.health.HealthChecker;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestClient;
 
 import java.time.Instant;
 import java.util.Map;
@@ -20,17 +19,17 @@ public class FeedController {
     private final FeedService feedService;
     private final EventProducer eventProducer;
     private final HealthChecker healthChecker;
-    private final RestClient scorerClient;
+    private final AdminService adminService;
 
     public FeedController(
             FeedService feedService,
             EventProducer eventProducer,
             HealthChecker healthChecker,
-            @org.springframework.beans.factory.annotation.Value("${app.python-scorer-url}") String scorerUrl) {
+            AdminService adminService) {
         this.feedService = feedService;
         this.eventProducer = eventProducer;
         this.healthChecker = healthChecker;
-        this.scorerClient = RestClient.builder().baseUrl(scorerUrl).build();
+        this.adminService = adminService;
     }
 
     @GetMapping("/health")
@@ -70,13 +69,6 @@ public class FeedController {
 
     @PostMapping("/admin/retrain")
     public ResponseEntity<Map<String, String>> retrain() {
-        try {
-            scorerClient.post().uri("/train").retrieve().toBodilessEntity();
-            return ResponseEntity.ok(Map.of("status", "training_started",
-                    "message", "Model training initiated"));
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError()
-                    .body(Map.of("status", "error", "message", e.getMessage()));
-        }
+        return adminService.triggerRetrain();
     }
 }

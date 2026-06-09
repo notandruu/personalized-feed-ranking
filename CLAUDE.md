@@ -17,14 +17,14 @@ A Meta SWE-oriented personalized feed ranking system demonstrating Java, Python,
 ## Phase Status
 
 - [x] Phase 1: Scaffold repo and Docker Compose
-- [ ] Phase 2: Database schema and seed data
-- [ ] Phase 3: Java API basic endpoints
-- [ ] Phase 4: Kafka consumer and feature materialization
-- [ ] Phase 5: Python scoring service
-- [ ] Phase 6: Offline evaluation harness
-- [ ] Phase 7: Optimized serving path
-- [ ] Phase 8: Load testing
-- [ ] Phase 9: Failure recovery tests
+- [x] Phase 2: Database schema and seed data
+- [x] Phase 3: Java API basic endpoints
+- [x] Phase 4: Kafka consumer and feature materialization
+- [x] Phase 5: Python scoring service
+- [x] Phase 6: Offline evaluation harness
+- [x] Phase 7: Optimized serving path (Redis cache, fallback, degraded mode)
+- [x] Phase 8: Load testing (Locust)
+- [x] Phase 9: Failure recovery tests
 - [ ] Phase 10: Final polish and resume proof
 
 ## Key Files

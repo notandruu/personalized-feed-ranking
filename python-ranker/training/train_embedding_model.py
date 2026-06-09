@@ -7,6 +7,7 @@ Prints final metrics as JSON on last stdout line.
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -176,15 +177,11 @@ def main():
     dataset = ImplicitDataset(train_pos, all_content_ids, NEGATIVE_SAMPLES)
     loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=0)
 
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from app.model import EmbeddingRanker
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = nn.parallel.DataParallel(
-        __import__("app.model", fromlist=["EmbeddingRanker"]).EmbeddingRanker(
-            num_users, num_content, EMBEDDING_DIM
-        )
-    ).to(device) if torch.cuda.device_count() > 1 else \
-        __import__("app.model", fromlist=["EmbeddingRanker"]).EmbeddingRanker(
-            num_users, num_content, EMBEDDING_DIM
-        ).to(device)
+    model = EmbeddingRanker(num_users, num_content, EMBEDDING_DIM).to(device)
 
     optimizer = torch.optim.Adam(model.parameters(), lr=LR)
     criterion = nn.BCEWithLogitsLoss()
