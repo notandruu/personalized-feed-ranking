@@ -48,3 +48,6 @@ benchmarks/results/*.csv
 # uv virtual env and lock
 .venv/
 uv.lock
+CLAUDE.md
+AGENTS.md
+.claude/
